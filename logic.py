@@ -120,13 +120,29 @@ def who_likes(dessert, likes):
 def who_dreams(dream, dreams):
     return [p for p, items in dreams.items() if dream in items]
 
+def query_who_likes(dessert, kb):
+    likes = kb["facts"]["likes"]
+    return [person for person, desserts in likes.items() if dessert in desserts]
 
-print("\nAnswers:")
+
+def query_who_dreams(dream, kb):
+    dreams = kb["facts"]["dreams"]
+    return [person for person, dream_list in dreams.items() if dream in dream_list]
+
+print("\nQuery Resultss\n")
+
+print("1. Who likes the Napoleon cake?")
+print(query_who_likes("Napoleon", potters_Knowledgebase))
+
+print("\n2. Who dreams of going to Paris?")
+print(query_who_dreams("Paris", potters_Knowledgebase))
+
+
+"""print("\nAnswers:")
 
 print("1. Who likes the Napoleon cake?")
 print(who_likes("Napoleon", potters_Knowledgebase["facts"]["likes"]))
 
 print("\n2. Who dreams of going to Paris?")
-print(who_dreams("Paris", potters_Knowledgebase["facts"]["dreams"]))
-
+print(who_dreams("Paris", potters_Knowledgebase["facts"]["dreams"]))"""
 
